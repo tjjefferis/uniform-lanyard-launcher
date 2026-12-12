@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Uniform &amp; Lanyard Log · Malvern College Egypt</title>
+    <meta
+      name="description"
+      content="Fast mobile Uniform & Lanyard Log launcher for Malvern College Egypt staff."
+    />
+
+    <!-- PWA & Home Screen Icons -->
+    <meta name="theme-color" content="#00381e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Uniform Log" />
+    <link rel="manifest" href="./manifest.json" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./icons/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="./icons/favicon-64.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="./icons/icon-192.png"
+    />
+
+    <style>
+      :root {
+        --mce-green: #00381e;
+        --mce-green-deep: #002313;
+        --mce-green-hover: #0a4c2d;
+        --mce-mint: #34d399;
+        --mce-sage: #769c8d;
+        --mce-bg: #f3f6f4;
+        --mce-text: #0f1f17;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+          "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        background: linear-gradient(180deg, #00381e 0%, #002313 100%);
+        color: #ffffff;
+      }
+
+      .wrap {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: max(24px, env(safe-area-inset-top)) 20px
+          max(28px, env(safe-area-inset-bottom));
+      }
+
+      .card {
+        width: 100%;
+        max-width: 400px;
+        background: rgba(255, 255, 255, 0.98);
+        color: var(--mce-text);
+        border-radius: 24px;
+        padding: 28px 24px 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        text-align: center;
+      }
+
+      .app-icon {
+        width: 88px;
+        height: 88px;
+        border-radius: 20px;
+        box-shadow: 0 10px 24px rgba(0, 56, 30, 0.25);
+        margin: 0 auto 16px;
+        display: block;
+      }
+
+      .school {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #2f6b4f;
+        margin: 0 0 6px;
+      }
+
+      h1 {
+        font-size: 22px;
+        line-height: 1.2;
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: var(--mce-green);
+      }
+
+      .subtitle {
+        font-size: 14px;
+        line-height: 1.45;
+        color: #4b5e54;
+        margin: 0 0 22px;
+      }
+
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 0;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.12s ease, background 0.15s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: var(--mce-green);
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(0, 56, 30, 0.22);
+      }
+
+      .btn-primary:hover {
+        background: var(--mce-green-hover);
+      }
+
+      .btn-install {
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1.5px solid #a7f3d0;
+        margin-top: 10px;
+      }
+
+      .steps {
+        margin-top: 20px;
+        padding: 14px 16px;
+        background: #f4f7f5;
+        border: 1px solid #dde6e1;
+        border-radius: 14px;
+        text-align: left;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #2d4237;
+      }
+
+      .steps-title {
+        font-weight: 700;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--mce-green);
+        margin: 0 0 6px;
+      }
+
+      .steps ol {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .steps li {
+        margin-bottom: 4px;
+      }
+
+      .steps li:last-child {
+        margin-bottom: 0;
+      }
+
+      .alert {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        font-size: 13px;
+        line-height: 1.45;
+        text-align: left;
+      }
+
+      .spinner {
+        width: 28px;
+        height: 28px;
+        border: 3px solid rgba(0, 56, 30, 0.16);
+        border-top-color: var(--mce-green);
+        border-radius: 50%;
+        margin: 6px auto 16px;
+        animation: spin 0.75s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- Setup / Install Screen (normal browser visit) -->
+      <section id="setup-view" class="card">
+        <img
+          class="app-icon"
+          src="./icons/icon-192.png"
+          alt="Uniform and Lanyard Log icon"
+          width="88"
+          height="88"
+        />
+        <p class="school">Malvern College Egypt</p>
+        <h1>Uniform &amp; Lanyard Log</h1>
+        <p class="subtitle">
+          Add this page to your phone's Home Screen once for instant 1-tap
+          access with the Malvern icon.
+        </p>
+
+        <a id="open-btn" class="btn btn-primary" href="#" rel="noopener">
+          Open Uniform &amp; Lanyard Log
+        </a>
+
+        <button id="install-btn" class="btn btn-install hidden" type="button">
+          Install App on Home Screen
+        </button>
+
+        <div id="config-warning" class="alert hidden">
+          <strong>Setup needed:</strong> Open <code>index.html</code> and paste
+          your live Google Apps Script <code>/exec</code> URL into
+          <code>WEB_APP_URL</code>.
+        </div>
+
+        <div id="instructions" class="steps"></div>
+      </section>
+
+      <!-- Instant Launch Screen (Home Screen tap) -->
+      <section id="launch-view" class="card hidden">
+        <img
+          class="app-icon"
+          src="./icons/icon-192.png"
+          alt="Uniform and Lanyard Log icon"
+          width="88"
+          height="88"
+        />
+        <p class="school">Malvern College Egypt</p>
+        <h1>Opening Uniform Log…</h1>
+        <div class="spinner" aria-hidden="true"></div>
+        <a id="launch-fallback" class="btn btn-primary" href="#" rel="noopener">
+          Tap here if not redirected
+        </a>
+      </section>
+    </main>
+
+    <script>
+      // Live Apps Script Web App URL (/exec)
+      const WEB_APP_URL =
+        'https://script.google.com/a/macros/staff.malverncollege.edu.eg/s/AKfycbw5JyfAuW84gCIkHU5Mj3hhNo3GN4FGnYB8fm9rE23HqL44uclfLeo4VMqrGM-Wdv1Z9A/exec';
+
+      const isConfigured =
+        WEB_APP_URL.startsWith('https://script.google.com/') &&
+        !WEB_APP_URL.includes('REPLACE_WITH_YOUR_DEPLOYMENT_ID');
+
+      const params = new URLSearchParams(window.location.search);
+      const isStandalone =
+        window.navigator.standalone === true ||
+        window.matchMedia('(display-mode: standalone)').matches ||
+        params.get('from') === 'homescreen';
+
+      const setupView = document.getElementById('setup-view');
+      const launchView = document.getElementById('launch-view');
+      const openBtn = document.getElementById('open-btn');
+      const launchFallback = document.getElementById('launch-fallback');
+      const configWarning = document.getElementById('config-warning');
+      const installBtn = document.getElementById('install-btn');
+      const instructions = document.getElementById('instructions');
+
+      if (isConfigured) {
+        openBtn.href = WEB_APP_URL;
+        launchFallback.href = WEB_APP_URL;
+      } else {
+        openBtn.classList.add('hidden');
+        configWarning.classList.remove('hidden');
+      }
+
+      // If opened from the Home Screen icon, redirect straight to the live Apps Script app
+      if (isStandalone && isConfigured && params.get('setup') !== '1') {
+        setupView.classList.add('hidden');
+        launchView.classList.remove('hidden');
+        window.location.replace(WEB_APP_URL);
+      }
+
+      // Show device-specific Add to Home Screen steps
+      const ua = navigator.userAgent || '';
+      const isIOS =
+        /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isIOSChrome = isIOS && /CriOS/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+
+      if (isIOSChrome) {
+        instructions.innerHTML =
+          '<p class="steps-title">Add to iPhone Home Screen (Chrome)</p>' +
+          '<ol>' +
+          '<li>Tap the <strong>Share</strong> icon (square with ↑) in the address bar.</li>' +
+          '<li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>' +
+          '<li>Tap <strong>Add</strong>. <em>(Safari works even better for Google sign-in.)</em></li>' +
+          '</ol>';
+      } else if (isIOS) {
+        instructions.innerHTML =
+          '<p class="steps-title">Add to iPhone Home Screen</p>' +
+          '<ol>' +
+          '<li>Tap the <strong>Share</strong> icon (square with ↑) at the bottom of Safari.</li>' +
+          '<li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>' +
+          '<li>Tap <strong>Add</strong> in the top-right corner.</li>' +
+          '</ol>';
+      } else if (isAndroid) {
+        instructions.innerHTML =
+          '<p class="steps-title">Add to Android Home Screen</p>' +
+          '<ol>' +
+          '<li>Tap <strong>Install App on Home Screen</strong> above (or tap <strong>⋮</strong> in Chrome).</li>' +
+          '<li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>' +
+          '<li>Tap <strong>Install</strong> to place the Malvern icon on your phone.</li>' +
+          '</ol>';
+      } else {
+        instructions.innerHTML =
+          '<p class="steps-title">Save on Your Phone</p>' +
+          '<ol>' +
+          '<li>Open this link in <strong>Safari</strong> (iPhone) or <strong>Chrome</strong> (Android).</li>' +
+          '<li>Tap <strong>Add to Home Screen</strong> / <strong>Install app</strong>.</li>' +
+          '<li>Tapping the new Malvern icon opens the live log immediately.</li>' +
+          '</ol>';
+      }
+
+      // Enable 1-tap Install button on Android Chrome
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+        installBtn.classList.remove('hidden');
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.classList.add('hidden');
+      });
+
+      // Register minimal Service Worker so Android Chrome offers native "Install app"
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
